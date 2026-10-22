@@ -5,6 +5,10 @@ import { defineQuery } from 'next-sanity'
 // at intensjonen (kun-publiserbare) bor ett sted.
 const PUBLISHABLE_ARTICLE = `_type == "article" && defined(slug.current)`
 
+// Publiseringsdato med reserve: saker uten dato (glemt i Studio) regnes som
+// publisert da de ble opprettet — ellers havner de bakerst overalt.
+const PUBLISHED = `coalesce(publishedAt, _createdAt)`
+
 // Samme for videoer: må ha slug og enten Vimeo-lenke eller opplastet fil.
 const PUBLISHABLE_VIDEO = `_type == "videoPost" && defined(slug.current) && (defined(vimeoUrl) || defined(video.asset))`
 
@@ -35,7 +39,7 @@ const CARD_CORE = `
 `
 
 export const ARTICLES_QUERY = defineQuery(
-  `*[${PUBLISHABLE_ARTICLE}] | order(publishedAt desc) {
+  `*[${PUBLISHABLE_ARTICLE}] | order(${PUBLISHED} desc) {
     ${CARD_CORE},
     "heroVideoUrl": heroVideo.asset->url,
     edition->{ _id, title, number, year }
@@ -74,10 +78,10 @@ export const ARTICLE_BY_SLUG_QUERY = defineQuery(
 // Fletting + klipp skjer i mergeRelated (src/lib/related.ts).
 export const RELATED_ARTICLES_QUERY = defineQuery(
   `{
-    "sameTheme": *[${PUBLISHABLE_ARTICLE} && _id != $id && references($tagIds)] | order(publishedAt desc) [0...6] {
+    "sameTheme": *[${PUBLISHABLE_ARTICLE} && _id != $id && references($tagIds)] | order(${PUBLISHED} desc) [0...6] {
       ${CARD_CORE}
     },
-    "recent": *[${PUBLISHABLE_ARTICLE} && _id != $id] | order(publishedAt desc) [0...6] {
+    "recent": *[${PUBLISHABLE_ARTICLE} && _id != $id] | order(${PUBLISHED} desc) [0...6] {
       ${CARD_CORE}
     }
   }`
@@ -96,7 +100,7 @@ export const TAG_PAGE_QUERY = defineQuery(
   `{
     "tags": *[_type == "tag" && defined(slug.current)] | order(title asc) { _id, title, slug },
     "tag": *[_type == "tag" && slug.current == $slug][0] { _id, title, slug },
-    "articles": *[${PUBLISHABLE_ARTICLE} && references(*[_type == "tag" && slug.current == $slug][0]._id)] | order(publishedAt desc) {
+    "articles": *[${PUBLISHABLE_ARTICLE} && references(*[_type == "tag" && slug.current == $slug][0]._id)] | order(${PUBLISHED} desc) {
       ${CARD_CORE},
       "heroVideoUrl": heroVideo.asset->url
     }
@@ -116,9 +120,9 @@ export const FRONTPAGE_QUERY = defineQuery(
       _id, title, number, year,
       "order": articleOrder[]._ref
     },
-    "articles": *[${PUBLISHABLE_ARTICLE}] | order(publishedAt desc, _id asc) {
+    "articles": *[${PUBLISHABLE_ARTICLE}] | order(${PUBLISHED} desc, _id asc) {
       ${CARD_CORE},
-      publishedAt,
+      "publishedAt": ${PUBLISHED},
       frontpagePlacement,
       "editionId": edition._ref,
       "credit": heroImage.credit,
@@ -209,7 +213,7 @@ export const EDITORIAL_PAGE_QUERY = defineQuery(
 // «sist endret»-datoer. Ekskluderer sider som er skjult fra Google (seo.noIndex).
 export const SITEMAP_QUERY = defineQuery(
   `{
-    "articles": *[${PUBLISHABLE_ARTICLE} && seo.noIndex != true] | order(publishedAt desc) {
+    "articles": *[${PUBLISHABLE_ARTICLE} && seo.noIndex != true] | order(${PUBLISHED} desc) {
       "slug": slug.current,
       _updatedAt,
       publishedAt

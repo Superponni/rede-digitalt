@@ -6,7 +6,7 @@ import { urlFor } from '@/sanity/lib/image'
 import { StandardArticle } from '@/components/article/StandardArticle'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { articleLd, breadcrumbLd } from '@/lib/jsonld'
-import { clampDescription, metaRobots, ogImagesFrom } from '@/lib/seo'
+import { clampDescription, metaRobots, ogImagesFrom, uploadedImage } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 import { mergeRelated, type RelatedArticle } from '@/lib/related'
 import type { SanityImageSource } from '@sanity/image-url'
@@ -49,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = clampDescription(
     editorial.seo?.metaDescription || editorial.teaserText,
   )
-  const images = ogImagesFrom(editorial.seo?.shareImage || editorial.heroImage, editorial.title)
+  const images = ogImagesFrom(uploadedImage(editorial.seo?.shareImage, editorial.heroImage), editorial.title)
 
   return {
     title,
@@ -74,7 +74,7 @@ export default async function LederPage() {
 
   if (!editorial) notFound()
 
-  const shareSource = editorial.seo?.shareImage || editorial.heroImage
+  const shareSource = uploadedImage(editorial.seo?.shareImage, editorial.heroImage)
   const structuredData = [
     articleLd({
       title: editorial.title,

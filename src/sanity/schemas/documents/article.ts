@@ -185,6 +185,10 @@ export const article = defineType({
       title: 'Publisert',
       type: 'datetime',
       group: 'innhold',
+      // Nye saker får dagens dato, så de havner riktig på forsiden. Står den
+      // tom, regnes saken som publisert da den ble opprettet.
+      initialValue: () => new Date().toISOString(),
+      description: 'Bestemmer rekkefølgen på forsiden — nyeste først. Fylles ut automatisk for nye saker.',
     }),
     defineField({
       name: 'tags',
