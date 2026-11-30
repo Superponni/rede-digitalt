@@ -25,6 +25,7 @@ import { audioSection } from './objects/audioSection'
 import { factBox } from './objects/factBox'
 import { inlineFactBox } from './objects/inlineFactBox'
 import { inlineKeepOrLet } from './objects/inlineKeepOrLet'
+import { inlineMap } from './objects/inlineMap'
 import { inlineRecipe } from './objects/inlineRecipe'
 import { inlineTrueFalse } from './objects/inlineTrueFalse'
 import { gallery } from './objects/gallery'
@@ -71,6 +72,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   factBox,
   inlineFactBox,
   inlineKeepOrLet,
+  inlineMap,
   inlineRecipe,
   inlineTrueFalse,
   gallery,

@@ -76,6 +76,9 @@ export const blockContent = defineType({
       type: 'inlineKeepOrLet',
     }),
     defineArrayMember({
+      type: 'inlineMap',
+    }),
+    defineArrayMember({
       type: 'image',
       options: { hotspot: true },
       fields: [
