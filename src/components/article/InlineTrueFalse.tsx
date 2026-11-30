@@ -58,7 +58,7 @@ export function InlineTrueFalse({ value }: { value: InlineTrueFalseValue }) {
           {Math.min(index + 1, items.length)}/{items.length}
         </span>
       </div>
-      {value.intro && index === 0 && !answered && <p className="mt-3 text-lg leading-normal">{value.intro}</p>}
+      {value.intro && <p className="mt-3 text-lg leading-normal">{value.intro}</p>}
 
       <div aria-hidden className="mt-5 flex gap-1.5">
         {items.map((s, i) => (
