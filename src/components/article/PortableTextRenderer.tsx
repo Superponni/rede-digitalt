@@ -11,6 +11,7 @@ import { creditLine } from '@/lib/credit'
 import { HUES, MAGENTA, tint, type Hue } from '@/lib/palette'
 import type { AccentColor } from './theme'
 import { InlineRecipe } from './InlineRecipe'
+import { InlineTrueFalse } from './InlineTrueFalse'
 import { Reveal } from './Reveal'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -282,6 +283,7 @@ const components: PortableTextComponents = {
     ),
   },
   types: {
+    inlineTrueFalse: ({ value }) => <InlineTrueFalse value={value} />,
     // Liggende og kvadratiske bilder: full tekstbredde, i originalformat.
     // (Stående bilder og faktabokser plukkes ut til høyrefeltet før de når hit.)
     image: ({ value }) => {
