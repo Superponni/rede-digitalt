@@ -73,6 +73,9 @@ export const blockContent = defineType({
       type: 'inlineTrueFalse',
     }),
     defineArrayMember({
+      type: 'inlineKeepOrLet',
+    }),
+    defineArrayMember({
       type: 'image',
       options: { hotspot: true },
       fields: [
