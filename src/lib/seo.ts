@@ -42,6 +42,17 @@ export interface OgImage {
   alt: string
 }
 
+// Første bilde som faktisk er lastet opp. Et bildefelt kan ha alt-tekst og
+// fotokreditt uten selve bildet (redaktøren fylte ut feltene, men lastet ikke
+// opp) — da kaster urlFor, og hele siden får feil. Derfor sjekkes `asset`.
+export function hasAsset(source: unknown): boolean {
+  return typeof source === 'object' && source !== null && Boolean((source as { asset?: unknown }).asset)
+}
+
+export function uploadedImage<T>(...candidates: (T | null | undefined)[]): T | undefined {
+  return candidates.find(hasAsset) ?? undefined
+}
+
 // Bygg openGraph/twitter-bilde fra en Sanity-bildekilde (hovedbilde eller
 // redaktørens valgte delebilde). Returnerer undefined hvis ingen kilde — da
 // arver siden det merkede standard-OG-bildet (app/opengraph-image.tsx).
@@ -49,7 +60,7 @@ export function ogImagesFrom(
   source: (SanityImageSource & { alt?: string }) | undefined,
   fallbackAlt: string,
 ): OgImage[] | undefined {
-  if (!source) return undefined
+  if (!source || !hasAsset(source)) return undefined
   return [
     {
       url: urlFor(source).width(1200).height(630).fit('crop').url(),

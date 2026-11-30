@@ -15,6 +15,8 @@ const STEGA_SKIP_FIELDS = [
   'heroLayout',
   // kortpalett-nøkkel (palette.ts) — sammenlignes rått
   'cardColor',
+  // foto/illustrasjon — sammenlignes rått i creditLine
+  'creditType',
   // forsiden: sammenlignes rått i Forside (frontpagePlacement === 'top') —
   // med stega-tegn ble ingen sak regnet som toppsak, og toppraden forsvant i
   // forhåndsvisning.

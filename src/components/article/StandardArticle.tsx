@@ -8,6 +8,7 @@ import { ExpertRow, type ExpertItem } from './ExpertRow'
 import { ArticleOutro } from './ArticleOutro'
 import { SetHeaderSurface } from '@/components/layout/HeaderTheme'
 import type { RelatedArticle } from '@/lib/related'
+import { creditLine, type CreditType } from '@/lib/credit'
 import { noBreakNumbers } from '@/lib/typography'
 import { NAVY } from '@/lib/palette'
 import type { AccentColor, ColorMode, HeroLayout } from './theme'
@@ -23,7 +24,13 @@ interface StandardArticleProps {
     colorMode?: ColorMode
     heroLayout?: HeroLayout
     experts?: ExpertItem[]
-    heroImage?: { asset: { _ref: string }; alt?: string; credit?: string }
+    heroImage?: {
+      asset: { _ref: string }
+      alt?: string
+      caption?: string
+      credit?: string
+      creditType?: CreditType
+    }
     body?: any[]
     audioFileUrl?: string
     tags?: { _id: string; title: string; slug: { current: string } }[]
@@ -86,6 +93,11 @@ export function StandardArticle({ article, eyebrow, related = [], primaryTag, sh
   const heroSrc = hasHero ? naturalSrc(article.heroImage!) : ''
   const heroAlt = article.heroImage?.alt || article.title
   const heroFocal = focalPosition(article.heroImage)
+  const heroCaption = article.heroImage?.caption && (
+    <figcaption className="mt-3 whitespace-pre-line px-5 text-sm leading-[1.45] text-navy/80 tab:px-0">
+      {article.heroImage.caption}
+    </figcaption>
+  )
 
   // Venstrestilt KUN når tittel og bilde står ved siden av hverandre.
   const centered = layout !== 'side'
@@ -96,7 +108,7 @@ export function StandardArticle({ article, eyebrow, related = [], primaryTag, sh
 
   const byline = [
     article.author && `Tekst: ${article.author.name}`,
-    article.heroImage?.credit && `Foto: ${article.heroImage.credit}`,
+    creditLine(article.heroImage?.credit, article.heroImage?.creditType),
     article.edition && `Rede nr ${article.edition.number} ${article.edition.year}`,
   ].filter(Boolean)
 
@@ -175,17 +187,21 @@ export function StandardArticle({ article, eyebrow, related = [], primaryTag, sh
         {layout === 'side' && (
           <div className="grid items-center gap-x-6 gap-y-10 pt-10 tab:pt-16 desk:grid-cols-12">
             <div className="desk:col-span-5">{header}</div>
-            <ArticleHeroImage
-              src={heroSrc}
-              alt={heroAlt}
-              width={heroDims.width}
-              height={heroDims.height}
-              priority
-              sizes="(min-width: 1200px) 640px, 100vw"
+            <figure
               className={`-mx-5 tab:mx-0 desk:col-span-6 desk:col-start-7 ${
                 heroIsUpright ? 'tab:mx-auto tab:w-full tab:max-w-[520px] desk:max-w-none' : ''
               }`}
-            />
+            >
+              <ArticleHeroImage
+                src={heroSrc}
+                alt={heroAlt}
+                width={heroDims.width}
+                height={heroDims.height}
+                priority
+                sizes="(min-width: 1200px) 640px, 100vw"
+              />
+              {heroCaption}
+            </figure>
           </div>
         )}
 
@@ -194,22 +210,25 @@ export function StandardArticle({ article, eyebrow, related = [], primaryTag, sh
             {/* Bildet først på desktop, etter teksten på mobil. Originalformat,
                 men aldri høyere enn ca. 70 % av skjermen — da beskjæres det rundt
                 fokuspunktet, så tittelen ikke skyves langt under folden. */}
-            <div
-              className="relative order-2 -mx-5 max-h-[70vh] overflow-hidden tab:mx-0 tab:w-full desk:order-1"
-              style={{ aspectRatio: `${heroDims.width} / ${heroDims.height}` }}
-            >
-              <ArticleHeroImage
-                src={heroSrc}
-                alt={heroAlt}
-                width={heroDims.width}
-                height={heroDims.height}
-                cover
-                focal={heroFocal}
-                priority
-                sizes="(min-width: 1440px) 1280px, 100vw"
-                className="h-full w-full"
-              />
-            </div>
+            <figure className="order-2 -mx-5 tab:mx-0 tab:w-full desk:order-1">
+              <div
+                className="relative max-h-[70vh] w-full overflow-hidden"
+                style={{ aspectRatio: `${heroDims.width} / ${heroDims.height}` }}
+              >
+                <ArticleHeroImage
+                  src={heroSrc}
+                  alt={heroAlt}
+                  width={heroDims.width}
+                  height={heroDims.height}
+                  cover
+                  focal={heroFocal}
+                  priority
+                  sizes="(min-width: 1440px) 1280px, 100vw"
+                  className="h-full w-full"
+                />
+              </div>
+              {heroCaption}
+            </figure>
             <div className="order-1 desk:order-2 desk:mx-auto desk:w-2/3">{header}</div>
           </div>
         )}

@@ -6,6 +6,15 @@ Kildemateriale: TOBBs profilmanual i `docs/brand/`, opprinnelige skisser i `docs
 
 ---
 
+## Sak: bildetekst, illustrasjon og oppskrift (30. nov. 2026)
+
+- **Bildetekst under hovedbildet:** feltet «Bildetekst» på hovedbildet. Vises bare inne i saken.
+- **«Illustrasjon:» i stedet for «Foto:»:** feltet «Type bilde» på hovedbilde og bilder i brødteksten. Tomt = foto.
+- **Oppskrift** (`inlineRecipe`, `InlineRecipe.tsx`): byggekloss i brødteksten på standardsaker, full bredde, lys lilla. Leseren kan krysse av ingredienser og steg, doble mengden («Gir antall») og starte nedtelling per steg. Første gang i Visit Bjørn (Rede 4 2026).
+- **Robusthet:** tomt bildefelt (bare alt-tekst/kreditt) krasjer ikke lenger saken, og saker uten dato sorteres etter opprettelsesdato.
+
+---
+
 ## Forside, video og kortfarger (publisert 21. okt. 2026)
 
 Laget 15. oktober 2026 med Elise, godkjent av Christoffer (redaktør for Rede digitalt) og publisert 21. oktober (PR Superponni/rede-digitalt#7). **Dette gjelder på rede.no og erstatter punktene om forside og kort lenger ned** (de er ikke skrevet om ennå).

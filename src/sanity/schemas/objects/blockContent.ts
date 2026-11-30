@@ -1,4 +1,5 @@
 import { defineType, defineArrayMember } from 'sanity'
+import { creditTypeField } from './creditType'
 import { BlockquoteStyle } from '../../components/BlockquoteStyle'
 
 export const blockContent = defineType({
@@ -66,6 +67,9 @@ export const blockContent = defineType({
       type: 'inlineFactBox',
     }),
     defineArrayMember({
+      type: 'inlineRecipe',
+    }),
+    defineArrayMember({
       type: 'image',
       options: { hotspot: true },
       fields: [
@@ -75,10 +79,11 @@ export const blockContent = defineType({
           type: 'string',
         },
         {
-          title: 'Fotograf',
+          title: 'Fotograf / illustratør',
           name: 'credit',
           type: 'string',
         },
+        creditTypeField,
         {
           title: 'Alt-tekst',
           name: 'alt',

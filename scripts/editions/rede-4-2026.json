@@ -1,0 +1,159 @@
+{
+  "edition": {
+    "id": "edition-4-2026",
+    "title": "Rede nr 4 2026",
+    "number": 4,
+    "year": 2026,
+    "publishedAt": "2026-12-01T00:00:00Z"
+  },
+  "editionFolder": "Rede 4 2026",
+  "tags": [
+    "bolig",
+    "økonomi",
+    "fritid",
+    "kultur",
+    "mat",
+    "sport",
+    "nabolag",
+    "bærekraft",
+    "barn"
+  ],
+  "articles": [
+    {
+      "folder": "Byarkivet",
+      "docxFiles": ["byarkivet_rede4_26.docx"],
+      "title": "Et besøk på Byarkivet",
+      "type": "standard",
+      "slug": "et-besok-pa-byarkivet",
+      "tags": ["kultur"]
+    },
+    {
+      "folder": "Forkjøpsrett",
+      "docxFiles": ["2 Forkjøpsrett.docx"],
+      "title": "Meldt interesse eller forkjøpsrett – hva skjer nå?",
+      "type": "standard",
+      "slug": "meldt-interesse-eller-forkjopsrett",
+      "tags": ["bolig", "økonomi"]
+    },
+    {
+      "folder": "Fra enebolig til leilighet",
+      "docxFiles": ["Fra enebolig til leilighet_rede4_26.docx"],
+      "title": "Fra stor enebolig til livet ved Solsiden",
+      "type": "standard",
+      "slug": "fra-stor-enebolig-til-livet-ved-solsiden",
+      "tags": ["bolig"]
+    },
+    {
+      "folder": "Gavemedlemskap",
+      "docxFiles": ["Denne gaven kan sikre ditt barns boligdrøm i framtiden.docx"],
+      "title": "Gavemedlemskap",
+      "type": "standard",
+      "slug": "gavemedlemskap",
+      "tags": ["bolig", "barn"]
+    },
+    {
+      "folder": "Promenade",
+      "docxFiles": ["Steinvikholmen slott_rede4_26.docx"],
+      "title": "Søndagstur med historisk sus",
+      "type": "standard",
+      "slug": "sondagstur-med-historisk-sus",
+      "tags": ["fritid", "kultur"]
+    },
+    {
+      "folder": "TOBB-Nøkkelen",
+      "docxFiles": ["TOBB Nøkkelen_rede4_26.docx"],
+      "title": "TOBB-nøkkelen",
+      "type": "standard",
+      "slug": "tobb-nokkelen",
+      "tags": ["bolig"]
+    },
+    {
+      "folder": "Heimdal Historielag",
+      "docxFiles": ["Heimdal historielag_rede4_26.docx"],
+      "title": "Fra Bibelen til Hitlers storbydrøm",
+      "type": "standard",
+      "slug": "fra-bibelen-til-hitlers-storbydrom",
+      "tags": ["kultur", "nabolag"]
+    },
+    {
+      "folder": "Visit Bjørn",
+      "docxFiles": ["Visit Bjørn_rede4_26.docx"],
+      "title": "Visit Bjørn",
+      "type": "standard",
+      "slug": "visit-bjorn",
+      "tags": ["fritid", "kultur"]
+    },
+    {
+      "folder": "Minside",
+      "docxFiles": ["Få mer ut av Min side - tekstorslag Kenneth.docx"],
+      "title": "Få mer ut av Min side som beboer",
+      "type": "standard",
+      "slug": "fa-mer-ut-av-min-side",
+      "tags": ["bolig"]
+    },
+    {
+      "folder": "Årets styreleder Tone-Marie Eidem",
+      "docxFiles": ["Årets styreleder_rede4_26.docx"],
+      "title": "Årets styreleder",
+      "type": "standard",
+      "slug": "arets-styreleder-2026",
+      "tags": ["nabolag", "bolig"]
+    },
+    {
+      "folder": "Årets bomiljøpris Kystadtunet",
+      "docxFiles": ["Årets bomiljøpris_rede4_26.docx"],
+      "title": "Har gjort fellesskapet til en hjertesak",
+      "type": "standard",
+      "slug": "har-gjort-fellesskapet-til-en-hjertesak",
+      "tags": ["nabolag"]
+    },
+    {
+      "folder": "Lade",
+      "docxFiles": ["Lade_rede4_26.docx"],
+      "title": "Lade i vekst",
+      "type": "standard",
+      "slug": "lade-i-vekst",
+      "tags": ["nabolag", "bolig"]
+    },
+    {
+      "folder": "Skade -og egenkontroll",
+      "docxFiles": ["Skade og egenkontroll_rede4_26.docx"],
+      "title": "Små grep kan forebygge store skader",
+      "type": "standard",
+      "slug": "sma-grep-kan-forebygge-store-skader",
+      "tags": ["bolig", "økonomi"]
+    },
+    {
+      "folder": "Innboforsikring",
+      "docxFiles": ["Innboforsikring2_rede4_26.docx"],
+      "title": "Når huset snus på hodet",
+      "type": "standard",
+      "slug": "nar-huset-snus-pa-hodet",
+      "tags": ["bolig", "økonomi"]
+    },
+    {
+      "folder": "Kultur",
+      "docxFiles": ["Kultur_rede4_26.docx"],
+      "title": "Opplev mer",
+      "type": "standard",
+      "slug": "opplev-mer",
+      "tags": ["kultur", "fritid"]
+    },
+    {
+      "folder": "Kåseri",
+      "docxFiles": ["Rede 2604_Julebordtøy.docx"],
+      "title": "Stillongs er sjelden stilig",
+      "type": "standard",
+      "slug": "stillongs-er-sjelden-stilig",
+      "tags": ["fritid"]
+    },
+    {
+      "folder": "Adnor",
+      "docxFiles": ["REDE-artikkel 10.2026 - Oppdaget feil ved boligen etter overtakelse MS.docx"],
+      "title": "Har du oppdaget feil ved boligen etter overtakelse?",
+      "type": "standard",
+      "slug": "har-du-oppdaget-feil-ved-boligen-etter-overtakelse",
+      "tags": ["bolig", "økonomi"]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import { ScrollytellingRenderer } from '@/components/scrollytelling/Scrollytelli
 import { StandardArticle } from '@/components/article/StandardArticle'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { articleLd, breadcrumbLd } from '@/lib/jsonld'
-import { clampDescription, metaRobots, ogImagesFrom } from '@/lib/seo'
+import { clampDescription, metaRobots, ogImagesFrom, uploadedImage } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 import { mergeRelated, type RelatedArticle } from '@/lib/related'
 import type { SanityImageSource } from '@sanity/image-url'
@@ -33,7 +33,13 @@ interface ArticleData {
     role?: string
   }[]
   teaser?: string
-  heroImage?: { asset: { _ref: string }; alt?: string; credit?: string }
+  heroImage?: {
+    asset: { _ref: string }
+    alt?: string
+    caption?: string
+    credit?: string
+    creditType?: 'photo' | 'illustration'
+  }
   body?: unknown[]
   sections?: unknown[]
   publishedAt?: string
@@ -81,7 +87,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const path = `/artikler/${article.slug.current}`
   // Ekte foto (redaktørens delebilde, ellers hovedbilde) er best ved deling.
   // Mangler begge, arver siden det merkede standard-OG-bildet.
-  const images = ogImagesFrom(article.seo?.shareImage || article.heroImage, article.title)
+  const images = ogImagesFrom(uploadedImage(article.seo?.shareImage, article.heroImage), article.title)
 
   return {
     title,
@@ -132,7 +138,7 @@ export default async function ArticlePage({ params }: PageProps) {
   const primaryTag = article.tags?.[0]
   const shareUrl = absoluteUrl(`/artikler/${article.slug.current}`)
 
-  const shareSource = article.seo?.shareImage || article.heroImage
+  const shareSource = uploadedImage(article.seo?.shareImage, article.heroImage)
   const structuredData = [
     articleLd({
       title: article.title,

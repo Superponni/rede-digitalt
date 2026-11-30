@@ -1,5 +1,6 @@
 import { defineType, defineField } from 'sanity'
 import { PreviewInput } from '@/sanity/components/PreviewInput'
+import { creditTypeField } from '../objects/creditType'
 import { HIDDEN_ALL_FIELDS_GROUP } from '@/sanity/lib/hideAllFields'
 
 export const article = defineType({
@@ -185,6 +186,10 @@ export const article = defineType({
       title: 'Publisert',
       type: 'datetime',
       group: 'innhold',
+      // Nye saker får dagens dato, så de havner riktig på forsiden. Står den
+      // tom, regnes saken som publisert da den ble opprettet.
+      initialValue: () => new Date().toISOString(),
+      description: 'Bestemmer rekkefølgen på forsiden — nyeste først. Fylles ut automatisk for nye saker.',
     }),
     defineField({
       name: 'tags',
@@ -206,10 +211,18 @@ export const article = defineType({
           type: 'string',
         },
         {
+          name: 'caption',
+          title: 'Bildetekst',
+          type: 'text',
+          rows: 2,
+          description: 'Vises under hovedbildet inne i saken, ikke på kort.',
+        },
+        {
           name: 'credit',
-          title: 'Fotograf',
+          title: 'Fotograf / illustratør',
           type: 'string',
         },
+        creditTypeField,
       ],
     }),
     defineField({
