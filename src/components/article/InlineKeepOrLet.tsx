@@ -43,7 +43,7 @@ export function InlineKeepOrLet({ value }: { value: InlineKeepOrLetValue }) {
           return (
             <li
               key={item._key}
-              className={`flex min-h-[216px] flex-col border-2 p-5 transition-colors duration-300 ${
+              className={`flex min-h-[216px] flex-col tab:min-h-[250px] border-2 p-5 transition-colors duration-300 ${
                 picked ? (keep ? 'border-navy bg-navy text-white' : 'border-dashed border-navy/60 bg-transparent') : 'border-white bg-white'
               }`}
             >
@@ -77,7 +77,7 @@ export function InlineKeepOrLet({ value }: { value: InlineKeepOrLetValue }) {
         })}
       </ul>
 
-      <div className="mt-6 flex min-h-[132px] flex-col gap-4 tab:min-h-[96px] tab:flex-row tab:items-center tab:justify-between" aria-live="polite">
+      <div className="mt-8 flex min-h-[172px] flex-col gap-4 tab:min-h-[140px] tab:flex-row tab:items-center tab:justify-between" aria-live="polite">
         {done ? (
           <>
             <div>
