@@ -10,7 +10,10 @@ import { naturalSrc, imageDims } from '@/sanity/lib/imageHelpers'
 import { creditLine } from '@/lib/credit'
 import { HUES, MAGENTA, tint, type Hue } from '@/lib/palette'
 import type { AccentColor } from './theme'
+import { InlineKeepOrLet } from './InlineKeepOrLet'
+import { InlineMap } from './InlineMap'
 import { InlineRecipe } from './InlineRecipe'
+import { InlineTrueFalse } from './InlineTrueFalse'
 import { Reveal } from './Reveal'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -282,6 +285,9 @@ const components: PortableTextComponents = {
     ),
   },
   types: {
+    inlineTrueFalse: ({ value }) => <InlineTrueFalse value={value} />,
+    inlineKeepOrLet: ({ value }) => <InlineKeepOrLet value={value} />,
+    inlineMap: ({ value }) => <InlineMap value={value} />,
     // Liggende og kvadratiske bilder: full tekstbredde, i originalformat.
     // (Stående bilder og faktabokser plukkes ut til høyrefeltet før de når hit.)
     image: ({ value }) => {

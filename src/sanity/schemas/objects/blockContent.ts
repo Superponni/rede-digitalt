@@ -70,6 +70,15 @@ export const blockContent = defineType({
       type: 'inlineRecipe',
     }),
     defineArrayMember({
+      type: 'inlineTrueFalse',
+    }),
+    defineArrayMember({
+      type: 'inlineKeepOrLet',
+    }),
+    defineArrayMember({
+      type: 'inlineMap',
+    }),
+    defineArrayMember({
       type: 'image',
       options: { hotspot: true },
       fields: [
