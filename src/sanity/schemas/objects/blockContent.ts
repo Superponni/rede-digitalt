@@ -67,6 +67,9 @@ export const blockContent = defineType({
       type: 'inlineFactBox',
     }),
     defineArrayMember({
+      type: 'inlineRecipe',
+    }),
+    defineArrayMember({
       type: 'image',
       options: { hotspot: true },
       fields: [

@@ -10,6 +10,7 @@ import { naturalSrc, imageDims } from '@/sanity/lib/imageHelpers'
 import { creditLine } from '@/lib/credit'
 import { HUES, MAGENTA, tint, type Hue } from '@/lib/palette'
 import type { AccentColor } from './theme'
+import { InlineRecipe } from './InlineRecipe'
 import { Reveal } from './Reveal'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -51,6 +52,8 @@ const isRailBlock = (block: any): boolean => {
 interface Segment {
   rail: any[]
   blocks: any[]
+  /** Oppskrift: står alene i full bredde. */
+  recipe?: any
 }
 
 /** Del brødteksten i bolker: hvert høyrefelt-element + teksten det står ved siden av. */
@@ -58,7 +61,11 @@ function toSegments(value: any[]): Segment[] {
   const segments: Segment[] = []
   let current: Segment = { rail: [], blocks: [] }
   for (const block of value) {
-    if (isRailBlock(block)) {
+    if (block?._type === 'inlineRecipe') {
+      if (current.rail.length > 0 || current.blocks.length > 0) segments.push(current)
+      segments.push({ rail: [], blocks: [], recipe: block })
+      current = { rail: [], blocks: [] }
+    } else if (isRailBlock(block)) {
       if (current.blocks.length > 0) {
         segments.push(current)
         current = { rail: [], blocks: [] }
@@ -316,6 +323,7 @@ export function PortableTextRenderer({ value, accentColor = 'navy' }: PortableTe
   return (
     <div className="flex flex-col gap-12">
       {toSegments(value).map((segment, i) => {
+        if (segment.recipe) return <InlineRecipe key={segment.recipe._key} value={segment.recipe} />
         // Høyrefelt-element uten tekst etter seg (sist i saken): vis det i tekstkolonnen.
         const alone = segment.blocks.length === 0
         return (

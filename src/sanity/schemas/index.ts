@@ -24,6 +24,7 @@ import { videoSection } from './objects/videoSection'
 import { audioSection } from './objects/audioSection'
 import { factBox } from './objects/factBox'
 import { inlineFactBox } from './objects/inlineFactBox'
+import { inlineRecipe } from './objects/inlineRecipe'
 import { gallery } from './objects/gallery'
 import { collage } from './objects/collage'
 import { statementPanel } from './objects/statementPanel'
@@ -67,6 +68,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   audioSection,
   factBox,
   inlineFactBox,
+  inlineRecipe,
   gallery,
   collage,
   statementPanel,
