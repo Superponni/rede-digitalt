@@ -126,6 +126,7 @@ export const FRONTPAGE_QUERY = defineQuery(
       frontpagePlacement,
       "editionId": edition._ref,
       "credit": heroImage.credit,
+      "creditType": heroImage.creditType,
       "authorName": author->name,
       "expertPortrait": experts[0].portrait,
       "heroVideoUrl": heroVideo.asset->url

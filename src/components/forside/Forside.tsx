@@ -12,6 +12,7 @@ import {
   type CardArticle,
 } from '@/components/ui/Cards'
 import { AutoplayVideo } from './AutoplayVideo'
+import { creditLine, type CreditType } from '@/lib/credit'
 import { formatDuration, noBreakNumbers, shortTeaser } from '@/lib/typography'
 import { assignCardPalettes, weeklyShuffle, RULE, type CardPalette } from '@/lib/palette'
 
@@ -20,6 +21,7 @@ export interface FrontArticle extends CardArticle {
   frontpagePlacement?: 'top' | 'regular'
   editionId?: string
   credit?: string
+  creditType?: CreditType
   authorName?: string
 }
 
@@ -57,7 +59,7 @@ function BigStory({ article, flip = false }: { article: FrontArticle; flip?: boo
   const tag = cardLabel(article)
   const byline = [
     article.authorName && `Tekst: ${article.authorName}`,
-    article.credit && `Foto: ${article.credit}`,
+    creditLine(article.credit, article.creditType),
   ].filter(Boolean)
   const hasImage = Boolean(article.heroImage?.asset)
   return (

@@ -7,6 +7,7 @@ import { gsap } from '@/lib/gsap-config'
 import { PortableText, type PortableTextComponents } from '@portabletext/react'
 import { stegaClean } from 'next-sanity'
 import { naturalSrc, imageDims } from '@/sanity/lib/imageHelpers'
+import { creditLine } from '@/lib/credit'
 import { HUES, MAGENTA, tint, type Hue } from '@/lib/palette'
 import type { AccentColor } from './theme'
 import { Reveal } from './Reveal'
@@ -76,7 +77,7 @@ function Caption({ value, className = '' }: { value: any; className?: string }) 
   return (
     <figcaption className={`mt-3 text-sm leading-[1.45] text-navy/80 ${className}`}>
       {value.caption}
-      {value.credit && <span className={value.caption ? 'ml-1' : ''}>Foto: {value.credit}</span>}
+      {value.credit && <span className={value.caption ? 'ml-1' : ''}>{creditLine(value.credit, value.creditType)}</span>}
     </figcaption>
   )
 }

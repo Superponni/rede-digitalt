@@ -33,7 +33,13 @@ interface ArticleData {
     role?: string
   }[]
   teaser?: string
-  heroImage?: { asset: { _ref: string }; alt?: string; credit?: string }
+  heroImage?: {
+    asset: { _ref: string }
+    alt?: string
+    caption?: string
+    credit?: string
+    creditType?: 'photo' | 'illustration'
+  }
   body?: unknown[]
   sections?: unknown[]
   publishedAt?: string
